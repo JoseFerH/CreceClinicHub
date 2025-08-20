@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { generateReminder } from "@/app/actions";
+import { generateReminder, sendEmail } from "@/app/actions";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,7 +32,8 @@ type GeneratedEmail = {
 
 export function EmailGenerator({ appointments }: { appointments: AppointmentWithDetails[] }) {
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState<AppointmentWithDetails | null>(null);
   const [generatedEmail, setGeneratedEmail] = useState<GeneratedEmail | null>(null);
   const [recipientEmails, setRecipientEmails] = useState("");
@@ -42,7 +43,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
     if (!appointment.patient) return;
     
     setSelectedAppointment(appointment);
-    setIsLoading(true);
+    setIsGenerating(true);
     setRecipientEmails(appointment.patient.email || "");
 
     const result = await generateReminder({
@@ -53,7 +54,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
       clinicEmail: "contacto@crece.com",
     });
 
-    setIsLoading(false);
+    setIsGenerating(false);
 
     if (result.success && result.data) {
       setGeneratedEmail(result.data);
@@ -67,14 +68,31 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
     }
   };
 
-  const handleSendEmail = () => {
-    toast({
-        title: "¡Correo Enviado!",
-        description: `Recordatorio enviado a: ${recipientEmails}.`
+  const handleSendEmail = async () => {
+    if (!generatedEmail) return;
+    setIsSending(true);
+
+    const result = await sendEmail({
+      to: recipientEmails,
+      subject: generatedEmail.emailSubject,
+      body: generatedEmail.emailBody,
     });
-    setGeneratedEmail(null);
-    setSelectedAppointment(null);
-    setRecipientEmails("");
+    
+    setIsSending(false);
+
+    if (result.success) {
+      toast({
+          title: "¡Correo Enviado!",
+          description: `Recordatorio enviado a: ${recipientEmails}.`
+      });
+      closeDialog();
+    } else {
+      toast({
+        title: "Error de Envío",
+        description: result.error || "Ocurrió un problema al enviar el correo.",
+        variant: "destructive",
+      });
+    }
   }
 
   const closeDialog = () => {
@@ -106,8 +124,8 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
                       {formatInTimeZone(new Date(appt.dateTime), timeZone, "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
                     </p>
                   </div>
-                  <Button onClick={() => handleGenerateClick(appt)} disabled={isLoading && selectedAppointment?.id === appt.id}>
-                    {isLoading && selectedAppointment?.id === appt.id ? (
+                  <Button onClick={() => handleGenerateClick(appt)} disabled={isGenerating && selectedAppointment?.id === appt.id}>
+                    {isGenerating && selectedAppointment?.id === appt.id ? (
                         <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                             Generando...
@@ -170,9 +188,13 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
                 </div>
             </div>
             <DialogFooter>
-                <Button variant="outline" onClick={closeDialog}>Cancelar</Button>
-                <Button onClick={handleSendEmail}>
-                    <Send className="mr-2 h-4 w-4"/>
+                <Button variant="outline" onClick={closeDialog} disabled={isSending}>Cancelar</Button>
+                <Button onClick={handleSendEmail} disabled={isSending}>
+                    {isSending ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                        <Send className="mr-2 h-4 w-4"/>
+                    )}
                     Enviar Correo
                 </Button>
             </DialogFooter>
