@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'Crece',
-  description: 'Sistema de gestión interna para la Clínica de Psicología Crece',
+  description: 'Sistema de gestión interna para Crece',
 };
 
 export default function RootLayout({

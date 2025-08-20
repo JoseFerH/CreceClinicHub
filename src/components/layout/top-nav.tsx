@@ -82,7 +82,7 @@ export default function TopNav() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <BrainCircuit size={20} />
             </div>
-            <span className="hidden sm:inline-block">Centro Clínico Crece</span>
+            <span className="hidden sm:inline-block">Crece</span>
           </Link>
           <nav className="hidden items-center gap-4 md:flex">
             {menuItems.map(
@@ -148,7 +148,7 @@ export default function TopNav() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                     <BrainCircuit size={20} />
                   </div>
-                  <span>Centro Clínico Crece</span>
+                  <span>Crece</span>
                 </Link>
                 <nav className="flex flex-col gap-2">
                 {menuItems.map(

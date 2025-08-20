@@ -10,10 +10,10 @@ export default function LoginPage() {
             <BrainCircuit className="h-12 w-12" />
           </div>
           <h1 className="text-3xl font-bold text-foreground">
-            Centro Clínico Crece
+            Crece
           </h1>
           <p className="text-muted-foreground">
-            Sistema de gestión interna para la Clínica de Psicología Crece
+            Sistema de gestión interna
           </p>
         </div>
         <LoginForm />

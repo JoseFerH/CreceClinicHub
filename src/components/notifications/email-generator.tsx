@@ -46,7 +46,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
       patientName: appointment.patient.name,
       appointmentDateTime: format(new Date(appointment.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es }),
       doctorName: "Dra. Sofía",
-      clinicName: "Clínica de Psicología Crece",
+      clinicName: "Crece",
       clinicEmail: "contacto@crece.com",
     });
 
