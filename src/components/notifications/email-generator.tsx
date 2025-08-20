@@ -152,11 +152,11 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="subject">Asunto</Label>
-                    <Input id="subject" value={generatedEmail?.emailSubject} />
+                    <Input id="subject" value={generatedEmail?.emailSubject || ''} />
                 </div>
                  <div className="grid gap-2">
                     <Label htmlFor="body">Cuerpo</Label>
-                    <Textarea id="body" value={generatedEmail?.emailBody} className="h-48"/>
+                    <Textarea id="body" value={generatedEmail?.emailBody || ''} className="h-48"/>
                 </div>
             </div>
             <DialogFooter>
