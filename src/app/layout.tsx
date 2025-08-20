@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Centro Clínico Crece',
+  title: 'Crece',
   description: 'Sistema de gestión interna para la Clínica de Psicología Crece',
 };
 
