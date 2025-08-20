@@ -85,8 +85,8 @@ const columns: ColumnDef<Patient>[] = [
   {
     accessorKey: "payment.pending",
     header: () => <div className="text-right">Pending Payment</div>,
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("payment.pending"));
+    cell: ({ cell }) => {
+      const amount = parseFloat(cell.getValue() as string);
       const formatted = new Intl.NumberFormat("en-US", {
         style: "currency",
         currency: "USD",
