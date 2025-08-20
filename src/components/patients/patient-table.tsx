@@ -55,7 +55,7 @@ const columns: ColumnDef<Patient>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Name
+          Nombre
           <CaretSortIcon className="ml-2 h-4 w-4" />
         </Button>
       );
@@ -64,19 +64,20 @@ const columns: ColumnDef<Patient>[] = [
   },
   {
     accessorKey: "email",
-    header: "Email",
+    header: "Correo",
     cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
   },
   {
     accessorKey: "age",
-    header: "Age",
+    header: "Edad",
   },
   {
     accessorKey: "payment.billingStatus",
-    header: "Billing Status",
+    header: "Estado de Facturación",
     cell: ({ row }) => {
         const status = row.original.payment.billingStatus;
-        return <Badge variant={status === 'Completed' ? 'default' : 'destructive'} className={status === 'Completed' ? 'bg-green-500' : ''}>{status}</Badge>
+        const localizedStatus = status === 'Completed' ? 'Completado' : 'Pendiente';
+        return <Badge variant={status === 'Completed' ? 'default' : 'destructive'} className={status === 'Completed' ? 'bg-green-500' : ''}>{localizedStatus}</Badge>
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))
@@ -84,12 +85,12 @@ const columns: ColumnDef<Patient>[] = [
   },
   {
     accessorKey: "payment.pending",
-    header: () => <div className="text-right">Pending Payment</div>,
-    cell: ({ cell }) => {
-      const amount = parseFloat(cell.getValue() as string);
-      const formatted = new Intl.NumberFormat("en-US", {
+    header: () => <div className="text-right">Pago Pendiente</div>,
+    cell: ({ row }) => {
+      const amount = row.original.payment.pending;
+      const formatted = new Intl.NumberFormat("es-GT", {
         style: "currency",
-        currency: "USD",
+        currency: "GTQ",
       }).format(amount);
       return <div className="text-right font-medium">{formatted}</div>;
     },
@@ -103,17 +104,17 @@ const columns: ColumnDef<Patient>[] = [
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">Abrir menú</span>
               <DotsHorizontalIcon className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem>Edit Patient</DropdownMenuItem>
-            <DropdownMenuItem>View Details</DropdownMenuItem>
+            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+            <DropdownMenuItem>Editar Paciente</DropdownMenuItem>
+            <DropdownMenuItem>Ver Detalles</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
-              Delete Patient
+              Eliminar Paciente
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -155,7 +156,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
     <div className="w-full">
       <div className="flex items-center justify-between py-4">
         <Input
-          placeholder="Filter by patient name..."
+          placeholder="Filtrar por nombre de paciente..."
           value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("name")?.setFilterValue(event.target.value)
@@ -167,7 +168,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
                 <DialogTrigger asChild>
                     <Button>
                         <PlusCircle className="mr-2 h-4 w-4" />
-                        Add Patient
+                        Añadir Paciente
                     </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-2xl">
@@ -177,7 +178,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="ml-auto">
-                Columns <ChevronDownIcon className="ml-2 h-4 w-4" />
+                Columnas <ChevronDownIcon className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -245,7 +246,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  No hay resultados.
                 </TableCell>
               </TableRow>
             )}
@@ -254,8 +255,8 @@ export function PatientTable({ data }: { data: Patient[] }) {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {table.getFilteredSelectedRowModel().rows.length} de{" "}
+          {table.getFilteredRowModel().rows.length} fila(s) seleccionada(s).
         </div>
         <div className="space-x-2">
           <Button
@@ -264,7 +265,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            Anterior
           </Button>
           <Button
             variant="outline"
@@ -272,7 +273,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            Siguiente
           </Button>
         </div>
       </div>

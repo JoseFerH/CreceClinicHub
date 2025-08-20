@@ -12,17 +12,17 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AppointmentReminderEmailInputSchema = z.object({
-  patientName: z.string().describe('The name of the patient.'),
-  appointmentDateTime: z.string().describe('The date and time of the appointment (e.g., 2024-07-22 10:00).'),
-  doctorName: z.string().describe('The name of the doctor.'),
-  clinicName: z.string().describe('The name of the clinic.'),
-  clinicEmail: z.string().describe('The email address of the clinic for contact.'),
+  patientName: z.string().describe('El nombre del paciente.'),
+  appointmentDateTime: z.string().describe('La fecha y hora de la cita (e.g., 2024-07-22 10:00).'),
+  doctorName: z.string().describe('El nombre del doctor/a.'),
+  clinicName: z.string().describe('El nombre de la clínica.'),
+  clinicEmail: z.string().describe('La dirección de correo electrónico de la clínica para contacto.'),
 });
 export type AppointmentReminderEmailInput = z.infer<typeof AppointmentReminderEmailInputSchema>;
 
 const AppointmentReminderEmailOutputSchema = z.object({
-  emailSubject: z.string().describe('The subject of the appointment reminder email.'),
-  emailBody: z.string().describe('The body of the appointment reminder email.'),
+  emailSubject: z.string().describe('El asunto del correo electrónico de recordatorio de cita.'),
+  emailBody: z.string().describe('El cuerpo del correo electrónico de recordatorio de cita.'),
 });
 export type AppointmentReminderEmailOutput = z.infer<typeof AppointmentReminderEmailOutputSchema>;
 
@@ -36,23 +36,23 @@ const prompt = ai.definePrompt({
   name: 'appointmentReminderEmailPrompt',
   input: {schema: AppointmentReminderEmailInputSchema},
   output: {schema: AppointmentReminderEmailOutputSchema},
-  prompt: `You are an AI assistant tasked with drafting appointment reminder emails for a clinic.
+  prompt: `Eres un asistente de IA encargado de redactar correos electrónicos de recordatorio de citas para una clínica.
 
-  Given the following information, generate a friendly and professional email to remind the patient of their upcoming appointment.
+  Dada la siguiente información, genera un correo electrónico amigable y profesional para recordarle al paciente su próxima cita.
 
-  Patient Name: {{{patientName}}}
-  Appointment Date and Time: {{{appointmentDateTime}}}
-  Doctor Name: {{{doctorName}}}
-  Clinic Name: {{{clinicName}}}
-  Clinic Email: {{{clinicEmail}}}
+  Nombre del Paciente: {{{patientName}}}
+  Fecha y Hora de la Cita: {{{appointmentDateTime}}}
+  Nombre del Doctor/a: {{{doctorName}}}
+  Nombre de la Clínica: {{{clinicName}}}
+  Correo de la Clínica: {{{clinicEmail}}}
 
-  The email should:
-  - Clearly state the appointment details.
-  - Request confirmation of their attendance.
-  - Provide contact information for rescheduling or cancellation.
-  - Use a professional but friendly tone.
+  El correo electrónico debe:
+  - Indicar claramente los detalles de la cita.
+  - Solicitar la confirmación de su asistencia.
+  - Proporcionar información de contacto para reprogramar o cancelar.
+  - Usar un tono profesional pero amigable.
 
-  Output the email subject and body as separate fields.
+  Genera el asunto y el cuerpo del correo como campos separados.
 `,
 });
 

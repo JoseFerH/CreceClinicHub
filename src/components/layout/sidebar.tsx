@@ -24,12 +24,12 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/patients", label: "Patients", icon: Stethoscope },
-  { href: "/appointments", label: "Appointments", icon: Calendar },
-  { href: "/expenses", label: "Expenses", icon: Banknote },
-  { href: "/notifications", label: "Notifications", icon: Bell },
-  { href: "/users", label: "Users", icon: Users, adminOnly: true },
+  { href: "/dashboard", label: "Tablero", icon: LayoutDashboard },
+  { href: "/patients", label: "Pacientes", icon: Stethoscope },
+  { href: "/appointments", label: "Citas", icon: Calendar },
+  { href: "/expenses", label: "Gastos", icon: Banknote },
+  { href: "/notifications", label: "Notificaciones", icon: Bell },
+  { href: "/users", label: "Usuarios", icon: Users, adminOnly: true },
 ];
 
 export default function AppSidebar() {
@@ -47,7 +47,7 @@ export default function AppSidebar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <BrainCircuit size={20} />
           </div>
-          <span className="font-semibold">Crece Clinic Hub</span>
+          <span className="font-semibold">Centro Clínico Crece</span>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -77,11 +77,11 @@ export default function AppSidebar() {
             <SidebarMenuButton
               asChild
               isActive={isActive('/profile')}
-              tooltip={{ children: "Profile" }}
+              tooltip={{ children: "Perfil" }}
             >
               <Link href="/profile">
                 <User />
-                <span>Profile</span>
+                <span>Perfil</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

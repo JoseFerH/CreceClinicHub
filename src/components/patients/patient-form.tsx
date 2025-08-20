@@ -23,12 +23,12 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
 
 const patientFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Invalid email address."),
-  phone: z.string().min(10, "Phone number is too short."),
+  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
+  email: z.string().email("Dirección de correo electrónico no válida."),
+  phone: z.string().min(8, "El número de teléfono es demasiado corto."),
   address: z.string().optional(),
-  gender: z.enum(["Male", "Female", "Other"]),
-  age: z.coerce.number().int().positive("Age must be a positive number."),
+  gender: z.enum(["Masculino", "Femenino", "Otro"]),
+  age: z.coerce.number().int().positive("La edad debe ser un número positivo."),
 });
 
 type PatientFormValues = z.infer<typeof patientFormSchema>;
@@ -43,7 +43,7 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
       email: "",
       phone: "",
       address: "",
-      gender: "Female",
+      gender: "Femenino",
       age: 30,
     },
   });
@@ -51,8 +51,8 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   function onSubmit(data: PatientFormValues) {
     console.log(data);
     toast({
-      title: "Patient Added",
-      description: `${data.name} has been successfully added to the system.`,
+      title: "Paciente Añadido",
+      description: `${data.name} ha sido añadido/a al sistema exitosamente.`,
     });
     setOpen(false);
   }
@@ -60,9 +60,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Add New Patient</DialogTitle>
+        <DialogTitle>Añadir Nuevo Paciente</DialogTitle>
         <DialogDescription>
-          Fill in the details below to add a new patient.
+          Rellena los detalles a continuación para añadir un nuevo paciente.
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
@@ -73,9 +73,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>Nombre Completo</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Juan Pérez" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -86,9 +86,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>Correo Electrónico</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
+                    <Input placeholder="juan.perez@example.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -99,9 +99,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone</FormLabel>
+                  <FormLabel>Teléfono</FormLabel>
                   <FormControl>
-                    <Input placeholder="555-123-4567" {...field} />
+                    <Input placeholder="5555-1234" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -112,7 +112,7 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
               name="age"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Age</FormLabel>
+                  <FormLabel>Edad</FormLabel>
                   <FormControl>
                     <Input type="number" {...field} />
                   </FormControl>
@@ -126,9 +126,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
                 name="address"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Address</FormLabel>
+                    <FormLabel>Dirección</FormLabel>
                     <FormControl>
-                        <Input placeholder="123 Main St, Anytown USA" {...field} />
+                        <Input placeholder="123 Calle Principal, Ciudad" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -140,7 +140,7 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
               name="gender"
               render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>Gender</FormLabel>
+                  <FormLabel>Género</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -149,21 +149,21 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
                     >
                       <FormItem className="flex items-center space-x-2">
                         <FormControl>
-                          <RadioGroupItem value="Male" />
+                          <RadioGroupItem value="Masculino" />
                         </FormControl>
-                        <FormLabel className="font-normal">Male</FormLabel>
+                        <FormLabel className="font-normal">Masculino</FormLabel>
                       </FormItem>
                       <FormItem className="flex items-center space-x-2">
                         <FormControl>
-                          <RadioGroupItem value="Female" />
+                          <RadioGroupItem value="Femenino" />
                         </FormControl>
-                        <FormLabel className="font-normal">Female</FormLabel>
+                        <FormLabel className="font-normal">Femenino</FormLabel>
                       </FormItem>
                       <FormItem className="flex items-center space-x-2">
                         <FormControl>
-                          <RadioGroupItem value="Other" />
+                          <RadioGroupItem value="Otro" />
                         </FormControl>
-                        <FormLabel className="font-normal">Other</FormLabel>
+                        <FormLabel className="font-normal">Otro</FormLabel>
                       </FormItem>
                     </RadioGroup>
                   </FormControl>
@@ -174,9 +174,9 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              Cancelar
             </Button>
-            <Button type="submit">Add Patient</Button>
+            <Button type="submit">Añadir Paciente</Button>
           </DialogFooter>
         </form>
       </Form>

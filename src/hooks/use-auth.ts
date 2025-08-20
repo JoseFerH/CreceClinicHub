@@ -8,7 +8,7 @@ export const useAuth = (): { user: User | null } => {
   // To test different roles, change 'admin' to 'doctor'
   const user: User = {
     id: "user-1",
-    name: "Admin User",
+    name: "Usuario Admin",
     email: "admin@crece.com",
     role: "admin",
   };

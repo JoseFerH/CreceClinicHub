@@ -7,16 +7,16 @@ export default function ExpensesPage() {
     return (
         <div className="space-y-8">
             <PageHeader
-                title="Expenses"
-                description="Track and manage clinic expenses."
-                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Add Expense</Button>}
+                title="Gastos"
+                description="Rastrea y gestiona los gastos de la clínica."
+                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Añadir Gasto</Button>}
             />
             <Card>
                 <CardHeader>
-                    <CardTitle>Feature Coming Soon</CardTitle>
+                    <CardTitle>Función Próximamente</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>The full expense management feature is currently under development.</p>
+                    <p>La función completa de gestión de gastos está actualmente en desarrollo.</p>
                 </CardContent>
             </Card>
         </div>

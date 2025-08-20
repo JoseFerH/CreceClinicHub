@@ -5,6 +5,7 @@ import type { Appointment, Patient } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
+import { es } from 'date-fns/locale';
 import { BellRing, Loader2, Send } from "lucide-react";
 import {
   Dialog,
@@ -43,9 +44,9 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
 
     const result = await generateReminder({
       patientName: appointment.patient.name,
-      appointmentDateTime: format(new Date(appointment.dateTime), "MMMM d, yyyy 'at' h:mm a"),
-      doctorName: "Dra. Sofia",
-      clinicName: "Crece Psychology Clinic",
+      appointmentDateTime: format(new Date(appointment.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es }),
+      doctorName: "Dra. Sofía",
+      clinicName: "Clínica de Psicología Crece",
       clinicEmail: "contacto@crece.com",
     });
 
@@ -56,7 +57,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
     } else {
         toast({
             title: "Error",
-            description: result.error || "Could not generate email.",
+            description: result.error || "No se pudo generar el correo electrónico.",
             variant: "destructive",
         })
       setSelectedAppointment(null);
@@ -65,8 +66,8 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
 
   const handleSendEmail = () => {
     toast({
-        title: "Email Sent!",
-        description: `Reminder sent to ${selectedAppointment?.patient?.name}.`
+        title: "¡Correo Enviado!",
+        description: `Recordatorio enviado a ${selectedAppointment?.patient?.name}.`
     });
     setGeneratedEmail(null);
     setSelectedAppointment(null);
@@ -76,9 +77,9 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Unconfirmed Appointments</CardTitle>
+          <CardTitle>Citas sin Confirmar</CardTitle>
           <CardDescription>
-            Generate reminders for appointments that are not yet confirmed.
+            Genera recordatorios para citas que aún no han sido confirmadas.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -91,20 +92,20 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
                 >
                   <div>
                     <p className="font-semibold">{appt.patient?.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {format(new Date(appt.dateTime), "MMMM d, yyyy 'at' h:mm a")}
+                    <p className="text-sm text-muted-foreground capitalize">
+                      {format(new Date(appt.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
                     </p>
                   </div>
                   <Button onClick={() => handleGenerateClick(appt)} disabled={isLoading && selectedAppointment?.id === appt.id}>
                     {isLoading && selectedAppointment?.id === appt.id ? (
                         <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Generating...
+                            Generando...
                         </>
                     ) : (
                         <>
                             <BellRing className="mr-2 h-4 w-4" />
-                            Generate Reminder
+                            Generar Recordatorio
                         </>
                     )}
                   </Button>
@@ -113,7 +114,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
             </ul>
           ) : (
             <p className="text-center text-muted-foreground">
-              No unconfirmed appointments need reminders at this time.
+              No hay citas sin confirmar que necesiten recordatorios en este momento.
             </p>
           )}
         </CardContent>
@@ -122,26 +123,26 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
       <Dialog open={!!generatedEmail} onOpenChange={() => { setGeneratedEmail(null); setSelectedAppointment(null); }}>
         <DialogContent className="sm:max-w-2xl">
             <DialogHeader>
-                <DialogTitle>Generated Email Reminder</DialogTitle>
+                <DialogTitle>Recordatorio por Correo Generado</DialogTitle>
                 <DialogDescription>
-                    Review the AI-generated email below. You can make edits before sending.
+                    Revisa el correo electrónico generado por IA a continuación. Puedes hacer ediciones antes de enviarlo.
                 </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
                 <div className="grid gap-2">
-                    <Label htmlFor="subject">Subject</Label>
+                    <Label htmlFor="subject">Asunto</Label>
                     <Input id="subject" value={generatedEmail?.emailSubject} />
                 </div>
                  <div className="grid gap-2">
-                    <Label htmlFor="body">Body</Label>
+                    <Label htmlFor="body">Cuerpo</Label>
                     <Textarea id="body" value={generatedEmail?.emailBody} className="h-64"/>
                 </div>
             </div>
             <DialogFooter>
-                <Button variant="outline" onClick={() => { setGeneratedEmail(null); setSelectedAppointment(null); }}>Cancel</Button>
+                <Button variant="outline" onClick={() => { setGeneratedEmail(null); setSelectedAppointment(null); }}>Cancelar</Button>
                 <Button onClick={handleSendEmail}>
                     <Send className="mr-2 h-4 w-4"/>
-                    Send Email
+                    Enviar Correo
                 </Button>
             </DialogFooter>
         </DialogContent>

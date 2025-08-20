@@ -11,7 +11,7 @@ export type Patient = {
   phone: string;
   address: string;
   email: string;
-  gender: 'Male' | 'Female' | 'Other';
+  gender: 'Masculino' | 'Femenino' | 'Otro';
   age: number;
   sessions: {
     count: number;
@@ -30,7 +30,7 @@ export type Appointment = {
   patientId: string;
   patientName: string;
   dateTime: string;
-  status: 'Confirmed' | 'Unconfirmed';
+  status: 'Confirmada' | 'Sin Confirmar';
 };
 
 export type Expense = {

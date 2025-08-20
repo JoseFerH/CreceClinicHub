@@ -24,7 +24,7 @@ export default function AppHeader() {
       <div className="flex items-center gap-4">
         <SidebarTrigger className="md:hidden" />
         <h1 className="text-lg font-semibold md:text-xl">
-          Welcome, {user?.name.split(' ')[0]}!
+          ¡Bienvenido, {user?.name.split(' ')[0]}!
         </h1>
       </div>
       <DropdownMenu>
@@ -47,11 +47,11 @@ export default function AppHeader() {
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
-            <Link href="/profile"><User className="mr-2 h-4 w-4" />Profile</Link>
+            <Link href="/profile"><User className="mr-2 h-4 w-4" />Perfil</Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
-             <Link href="/"><LogOut className="mr-2 h-4 w-4" />Log out</Link>
+             <Link href="/"><LogOut className="mr-2 h-4 w-4" />Cerrar Sesión</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -20,7 +20,7 @@ export default function RecentActivity() {
                 <p className="text-sm text-muted-foreground">{patient.email}</p>
               </div>
               <div className="ml-auto font-medium text-destructive">
-                -${patient.payment.pending.toLocaleString('en-US')}
+                -Q{patient.payment.pending.toLocaleString('es-GT')}
               </div>
             </div>
           ))}

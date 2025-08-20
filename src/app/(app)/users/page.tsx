@@ -8,16 +8,16 @@ export default function UsersPage() {
     return (
         <div className="space-y-8">
             <PageHeader
-                title="User Management"
-                description="Add, edit, or remove users from the system."
-                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Add User</Button>}
+                title="Gestión de Usuarios"
+                description="Añade, edita o elimina usuarios del sistema."
+                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Añadir Usuario</Button>}
             />
             <Card>
                 <CardHeader>
-                    <CardTitle>Feature Coming Soon</CardTitle>
+                    <CardTitle>Función Próximamente</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>The full user management feature is currently under development. This page is only visible to administrators.</p>
+                    <p>La función completa de gestión de usuarios está actualmente en desarrollo. Esta página solo es visible para administradores.</p>
                 </CardContent>
             </Card>
         </div>
