@@ -2,13 +2,15 @@ import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockAppointments } from "@/lib/mock-data";
-import { format } from "date-fns";
-import { es } from 'date-fns/locale';
 import { Badge } from "@/components/ui/badge";
 import { PlusCircle } from "lucide-react";
+import { formatInTimeZone } from "date-fns-tz";
+import { es } from 'date-fns/locale';
 
 
 export default function AppointmentsPage() {
+    const timeZone = 'America/Guatemala';
+
     return (
         <div className="space-y-8">
             <PageHeader
@@ -28,7 +30,7 @@ export default function AppointmentsPage() {
                                 <div>
                                     <p className="font-semibold">{appt.patientName}</p>
                                     <p className="text-sm text-muted-foreground capitalize">
-                                        {format(new Date(appt.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
+                                        {formatInTimeZone(new Date(appt.dateTime), timeZone, "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
                                     </p>
                                 </div>
                                 <Badge variant={appt.status === 'Confirmada' ? 'default' : 'secondary'} className={appt.status === 'Confirmada' ? 'bg-green-100 text-green-800' : ''}>

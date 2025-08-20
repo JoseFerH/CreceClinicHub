@@ -4,8 +4,6 @@ import { useState } from "react";
 import type { Appointment, Patient } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { format } from "date-fns";
-import { es } from 'date-fns/locale';
 import { BellRing, Loader2, Send } from "lucide-react";
 import {
   Dialog,
@@ -20,6 +18,8 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { formatInTimeZone } from "date-fns-tz";
+import { es } from 'date-fns/locale';
 
 type AppointmentWithDetails = Appointment & {
   patient?: Patient;
@@ -36,6 +36,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
   const [selectedAppointment, setSelectedAppointment] = useState<AppointmentWithDetails | null>(null);
   const [generatedEmail, setGeneratedEmail] = useState<GeneratedEmail | null>(null);
   const [recipientEmails, setRecipientEmails] = useState("");
+  const timeZone = 'America/Guatemala';
   
   const handleGenerateClick = async (appointment: AppointmentWithDetails) => {
     if (!appointment.patient) return;
@@ -46,7 +47,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
 
     const result = await generateReminder({
       patientName: appointment.patient.name,
-      appointmentDateTime: format(new Date(appointment.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es }),
+      appointmentDateTime: formatInTimeZone(new Date(appointment.dateTime), timeZone, "MMMM d, yyyy 'a las' h:mm a", { locale: es }),
       doctorName: "Dra. Sofía",
       clinicName: "Crece",
       clinicEmail: "contacto@crece.com",
@@ -102,7 +103,7 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
                   <div>
                     <p className="font-semibold">{appt.patient?.name}</p>
                     <p className="text-sm text-muted-foreground capitalize">
-                      {format(new Date(appt.dateTime), "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
+                      {formatInTimeZone(new Date(appt.dateTime), timeZone, "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
                     </p>
                   </div>
                   <Button onClick={() => handleGenerateClick(appt)} disabled={isLoading && selectedAppointment?.id === appt.id}>
