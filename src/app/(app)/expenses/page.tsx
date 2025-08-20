@@ -1,7 +1,6 @@
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
-import { PlusCircle } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ExpensesTable } from "@/components/expenses/expenses-table";
+import { mockExpenses } from "@/lib/mock-data";
 
 export default function ExpensesPage() {
     return (
@@ -9,16 +8,8 @@ export default function ExpensesPage() {
             <PageHeader
                 title="Gastos"
                 description="Rastrea y gestiona los gastos de la clínica."
-                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Añadir Gasto</Button>}
             />
-            <Card>
-                <CardHeader>
-                    <CardTitle>Función Próximamente</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p>La función completa de gestión de gastos está actualmente en desarrollo.</p>
-                </CardContent>
-            </Card>
+            <ExpensesTable data={mockExpenses} />
         </div>
     );
 }
