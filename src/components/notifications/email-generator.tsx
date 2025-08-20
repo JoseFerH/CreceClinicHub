@@ -35,12 +35,14 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
   const [isLoading, setIsLoading] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState<AppointmentWithDetails | null>(null);
   const [generatedEmail, setGeneratedEmail] = useState<GeneratedEmail | null>(null);
+  const [recipientEmails, setRecipientEmails] = useState("");
   
   const handleGenerateClick = async (appointment: AppointmentWithDetails) => {
     if (!appointment.patient) return;
     
     setSelectedAppointment(appointment);
     setIsLoading(true);
+    setRecipientEmails(appointment.patient.email || "");
 
     const result = await generateReminder({
       patientName: appointment.patient.name,
@@ -67,10 +69,17 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
   const handleSendEmail = () => {
     toast({
         title: "¡Correo Enviado!",
-        description: `Recordatorio enviado a ${selectedAppointment?.patient?.name}.`
+        description: `Recordatorio enviado a: ${recipientEmails}.`
     });
     setGeneratedEmail(null);
     setSelectedAppointment(null);
+    setRecipientEmails("");
+  }
+
+  const closeDialog = () => {
+    setGeneratedEmail(null);
+    setSelectedAppointment(null);
+    setRecipientEmails("");
   }
 
   return (
@@ -120,26 +129,38 @@ export function EmailGenerator({ appointments }: { appointments: AppointmentWith
         </CardContent>
       </Card>
       
-      <Dialog open={!!generatedEmail} onOpenChange={() => { setGeneratedEmail(null); setSelectedAppointment(null); }}>
+      <Dialog open={!!generatedEmail} onOpenChange={(open) => !open && closeDialog()}>
         <DialogContent className="sm:max-w-2xl">
             <DialogHeader>
                 <DialogTitle>Recordatorio por Correo Generado</DialogTitle>
                 <DialogDescription>
-                    Revisa el correo electrónico generado por IA a continuación. Puedes hacer ediciones antes de enviarlo.
+                    Revisa el correo electrónico generado. Puedes editarlo y añadir destinatarios antes de enviarlo.
                 </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                    <Label htmlFor="recipients">Destinatarios</Label>
+                    <Input 
+                      id="recipients" 
+                      value={recipientEmails}
+                      onChange={(e) => setRecipientEmails(e.target.value)}
+                      placeholder="email1@example.com, email2@example.com"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Puedes añadir múltiples correos separados por comas.
+                    </p>
+                </div>
                 <div className="grid gap-2">
                     <Label htmlFor="subject">Asunto</Label>
                     <Input id="subject" value={generatedEmail?.emailSubject} />
                 </div>
                  <div className="grid gap-2">
                     <Label htmlFor="body">Cuerpo</Label>
-                    <Textarea id="body" value={generatedEmail?.emailBody} className="h-64"/>
+                    <Textarea id="body" value={generatedEmail?.emailBody} className="h-48"/>
                 </div>
             </div>
             <DialogFooter>
-                <Button variant="outline" onClick={() => { setGeneratedEmail(null); setSelectedAppointment(null); }}>Cancelar</Button>
+                <Button variant="outline" onClick={closeDialog}>Cancelar</Button>
                 <Button onClick={handleSendEmail}>
                     <Send className="mr-2 h-4 w-4"/>
                     Enviar Correo
