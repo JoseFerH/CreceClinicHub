@@ -56,16 +56,16 @@ export default function AppSidebar() {
             (item) =>
               (!item.adminOnly || user?.role === "admin") && (
                 <SidebarMenuItem key={item.href}>
-                  <Link href={item.href} legacyBehavior passHref>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive(item.href)}
-                      tooltip={{ children: item.label }}
-                    >
+                  <SidebarMenuButton
+                    asChild
+                    isActive={isActive(item.href)}
+                    tooltip={{ children: item.label }}
+                  >
+                    <Link href={item.href}>
                       <item.icon />
                       <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </Link>
+                    </Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               )
           )}
@@ -74,16 +74,16 @@ export default function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/profile" legacyBehavior passHref>
-              <SidebarMenuButton
-                asChild
-                isActive={isActive('/profile')}
-                tooltip={{ children: "Profile" }}
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={isActive('/profile')}
+              tooltip={{ children: "Profile" }}
+            >
+              <Link href="/profile">
                 <User />
                 <span>Profile</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
