@@ -1,21 +1,20 @@
 import { PageHeader } from "@/components/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PasswordForm } from "@/components/profile/password-form";
+import { ProfileForm } from "@/components/profile/profile-form";
+import { Separator } from "@/components/ui/separator";
 
 export default function ProfilePage() {
     return (
         <div className="space-y-8">
             <PageHeader
-                title="Perfil"
-                description="Gestiona la configuración de tu cuenta."
+                title="Perfil y Configuración"
+                description="Gestiona la configuración de tu cuenta y establece tus preferencias."
             />
-            <Card>
-                <CardHeader>
-                    <CardTitle>Función Próximamente</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p>La página de perfil de usuario y configuración está actualmente en desarrollo.</p>
-                </CardContent>
-            </Card>
+            <div className="space-y-8">
+                <ProfileForm />
+                <Separator />
+                <PasswordForm />
+            </div>
         </div>
     );
 }
