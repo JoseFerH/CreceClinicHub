@@ -13,6 +13,8 @@ export type Patient = {
   email: string;
   gender: 'Masculino' | 'Femenino' | 'Otro';
   age: number;
+  referredBy: string;
+  status: 'Activo' | 'Inactivo' | 'Seguimiento';
   sessions: {
     count: number;
     dates: string[];
@@ -38,5 +40,7 @@ export type Expense = {
   date: string;
   concept: string;
   amount: number;
-  category: 'Supplies' | 'Rent' | 'Utilities' | 'Marketing' | 'Other';
+  category: 'Marketing' | 'Materiales' | 'Honorarios' | 'Plataformas' | 'Publicidad' | 'Otro';
+  provider: string;
+  notes?: string;
 };

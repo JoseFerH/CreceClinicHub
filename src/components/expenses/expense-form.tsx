@@ -27,12 +27,15 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast";
+import { Textarea } from "@/components/ui/textarea";
 
 const expenseFormSchema = z.object({
   concept: z.string().min(3, "El concepto debe tener al menos 3 caracteres."),
   amount: z.coerce.number().positive("El monto debe ser un número positivo."),
-  category: z.enum(['Supplies', 'Rent', 'Utilities', 'Marketing', 'Other']),
+  category: z.enum(['Marketing', 'Materiales', 'Honorarios', 'Plataformas', 'Publicidad', 'Otro']),
   date: z.string().refine((val) => !isNaN(Date.parse(val)), { message: "Fecha inválida" }),
+  provider: z.string().min(2, "El proveedor es requerido."),
+  notes: z.string().optional(),
 });
 
 type ExpenseFormValues = z.infer<typeof expenseFormSchema>;
@@ -45,8 +48,10 @@ export function ExpenseForm({ setOpen }: { setOpen: (open: boolean) => void }) {
     defaultValues: {
       concept: "",
       amount: 0,
-      category: "Other",
+      category: "Otro",
       date: new Date().toISOString().split('T')[0],
+      provider: "",
+      notes: "",
     },
   });
 
@@ -110,26 +115,55 @@ export function ExpenseForm({ setOpen }: { setOpen: (open: boolean) => void }) {
                 )}
                 />
             </div>
-            <FormField
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Categoría</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecciona una categoría" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Marketing">Marketing Digital</SelectItem>
+                        <SelectItem value="Materiales">Materiales</SelectItem>
+                        <SelectItem value="Honorarios">Honorarios Externos</SelectItem>
+                        <SelectItem value="Plataformas">Plataformas / Servicios</SelectItem>
+                        <SelectItem value="Publicidad">Publicidad Pagada</SelectItem>
+                        <SelectItem value="Otro">Otro</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
               control={form.control}
-              name="category"
+              name="provider"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Categoría</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecciona una categoría" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="Supplies">Insumos</SelectItem>
-                      <SelectItem value="Rent">Alquiler</SelectItem>
-                      <SelectItem value="Utilities">Servicios</SelectItem>
-                      <SelectItem value="Marketing">Marketing</SelectItem>
-                      <SelectItem value="Other">Otro</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <FormLabel>Proveedor</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Office Depot" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            </div>
+            <FormField
+              control={form.control}
+              name="notes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Observaciones</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Añade una nota sobre el gasto..." {...field} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}

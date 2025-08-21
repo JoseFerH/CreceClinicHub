@@ -14,6 +14,8 @@ export const mockPatients: Patient[] = [
     email: 'ana.perez@example.com',
     gender: 'Femenino',
     age: 28,
+    referredBy: 'Redes Sociales',
+    status: 'Activo',
     sessions: { count: 5, dates: ['2023-10-01', '2023-10-08', '2023-10-15', '2023-10-22', '2023-10-29'] },
     payment: { pricePerSession: 600, advanceRequired: true, pending: 0, billingStatus: 'Completed' },
   },
@@ -25,6 +27,8 @@ export const mockPatients: Patient[] = [
     email: 'juan.garcia@example.com',
     gender: 'Masculino',
     age: 35,
+    referredBy: 'Referido por paciente',
+    status: 'Activo',
     sessions: { count: 3, dates: ['2023-11-05', '2023-11-12', '2023-11-19'] },
     payment: { pricePerSession: 600, advanceRequired: false, pending: 600, billingStatus: 'Pending' },
   },
@@ -36,6 +40,8 @@ export const mockPatients: Patient[] = [
     email: 'maria.r@example.com',
     gender: 'Femenino',
     age: 42,
+    referredBy: 'Campaña "Salud Mental 2023"',
+    status: 'Inactivo',
     sessions: { count: 10, dates: [] },
     payment: { pricePerSession: 700, advanceRequired: true, pending: 0, billingStatus: 'Completed' },
   },
@@ -47,6 +53,8 @@ export const mockPatients: Patient[] = [
     email: 'carlos.m@example.com',
     gender: 'Masculino',
     age: 22,
+    referredBy: 'Evento Comunitario',
+    status: 'Seguimiento',
     sessions: { count: 1, dates: ['2023-11-20'] },
     payment: { pricePerSession: 550, advanceRequired: false, pending: 1100, billingStatus: 'Pending' },
   },
@@ -84,8 +92,8 @@ export const mockAppointments: Appointment[] = [
 ];
 
 export const mockExpenses: Expense[] = [
-  { id: 'exp-1', date: '2023-11-01', concept: 'Material de oficina', amount: 960, category: 'Supplies' },
-  { id: 'exp-2', date: '2023-11-05', concept: 'Pago de renta Noviembre', amount: 12000, category: 'Rent' },
-  { id: 'exp-3', date: '2023-11-10', concept: 'Servicio de luz', amount: 640, category: 'Utilities' },
-  { id: 'exp-4', date: '2023-11-15', concept: 'Publicidad en redes', amount: 2000, category: 'Marketing' },
+  { id: 'exp-1', date: '2023-11-01', concept: 'Material de oficina', amount: 960, category: 'Materiales', provider: 'Office Depot', notes: 'Compra de resmas de papel y bolígrafos.' },
+  { id: 'exp-2', date: '2023-11-05', concept: 'Pago de renta Noviembre', amount: 12000, category: 'Otro', provider: 'Inmobiliaria Central', notes: 'Alquiler de la oficina.' },
+  { id: 'exp-3', date: '2023-11-10', concept: 'Servicio de luz', amount: 640, category: 'Plataformas', provider: 'EEGSA' },
+  { id: 'exp-4', date: '2023-11-15', concept: 'Publicidad en redes', amount: 2000, category: 'Publicidad', provider: 'Meta Inc.' },
 ];

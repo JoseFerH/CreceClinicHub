@@ -48,11 +48,12 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 
 const categoryMap: Record<Expense['category'], string> = {
-    'Supplies': 'Insumos',
-    'Rent': 'Alquiler',
-    'Utilities': 'Servicios',
-    'Marketing': 'Marketing',
-    'Other': 'Otro',
+    'Marketing': 'Marketing Digital',
+    'Materiales': 'Materiales',
+    'Honorarios': 'Honorarios Externos',
+    'Plataformas': 'Plataformas / Servicios',
+    'Publicidad': 'Publicidad Pagada',
+    'Otro': 'Otro',
 };
 
 const columns: ColumnDef<Expense>[] = [
@@ -88,6 +89,11 @@ const columns: ColumnDef<Expense>[] = [
         const category = row.getValue("category") as Expense['category'];
         return <Badge variant="outline">{categoryMap[category]}</Badge>
     },
+  },
+   {
+    accessorKey: "provider",
+    header: "Proveedor",
+    cell: ({ row }) => <div className="capitalize">{row.getValue("provider")}</div>,
   },
   {
     accessorKey: "amount",
@@ -197,7 +203,7 @@ export function ExpensesTable({ data }: { data: Expense[] }) {
                         column.toggleVisibility(!!value)
                       }
                     >
-                      {column.id === 'date' ? 'Fecha' : column.id === 'concept' ? 'Concepto' : column.id === 'category' ? 'Categoría' : 'Monto'}
+                      {column.id === 'date' ? 'Fecha' : column.id === 'concept' ? 'Concepto' : column.id === 'category' ? 'Categoría' : column.id === 'provider' ? 'Proveedor' : 'Monto'}
                     </DropdownMenuCheckboxItem>
                   );
                 })}

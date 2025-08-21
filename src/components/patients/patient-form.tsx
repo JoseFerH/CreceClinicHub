@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const patientFormSchema = z.object({
   name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
@@ -29,6 +30,8 @@ const patientFormSchema = z.object({
   address: z.string().optional(),
   gender: z.enum(["Masculino", "Femenino", "Otro"]),
   age: z.coerce.number().int().positive("La edad debe ser un número positivo."),
+  referredBy: z.string().min(2, "El campo 'Referido por' es requerido."),
+  status: z.enum(["Activo", "Inactivo", "Seguimiento"]),
 });
 
 type PatientFormValues = z.infer<typeof patientFormSchema>;
@@ -45,6 +48,8 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
       address: "",
       gender: "Femenino",
       age: 30,
+      referredBy: "",
+      status: "Activo",
     },
   });
 
@@ -135,42 +140,81 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
                 )}
                 />
             </div>
-             <FormField
-              control={form.control}
-              name="gender"
-              render={({ field }) => (
-                <FormItem className="space-y-3">
-                  <FormLabel>Género</FormLabel>
-                  <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      className="flex space-x-4"
-                    >
-                      <FormItem className="flex items-center space-x-2">
+            <div className="md:col-span-2">
+                 <FormField
+                  control={form.control}
+                  name="referredBy"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Referido por</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Redes Sociales, Paciente, etc." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+            </div>
+            <div className="flex items-center justify-between md:col-span-2">
+              <FormField
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Género</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2">
+                          <FormControl>
+                            <RadioGroupItem value="Masculino" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Masculino</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2">
+                          <FormControl>
+                            <RadioGroupItem value="Femenino" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Femenino</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2">
+                          <FormControl>
+                            <RadioGroupItem value="Otro" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Otro</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Estado</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <RadioGroupItem value="Masculino" />
+                          <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Selecciona un estado" />
+                          </SelectTrigger>
                         </FormControl>
-                        <FormLabel className="font-normal">Masculino</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2">
-                        <FormControl>
-                          <RadioGroupItem value="Femenino" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Femenino</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2">
-                        <FormControl>
-                          <RadioGroupItem value="Otro" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Otro</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                        <SelectContent>
+                          <SelectItem value="Activo">Activo</SelectItem>
+                          <SelectItem value="Inactivo">Inactivo</SelectItem>
+                          <SelectItem value="Seguimiento">Seguimiento</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+            </div>
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>

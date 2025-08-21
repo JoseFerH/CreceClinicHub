@@ -68,31 +68,28 @@ const columns: ColumnDef<Patient>[] = [
     cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
   },
   {
-    accessorKey: "age",
-    header: "Edad",
+    accessorKey: "status",
+    header: "Estado",
+    cell: ({ row }) => {
+        const status = row.getValue("status") as Patient['status'];
+        const variant: "default" | "secondary" | "outline" = 
+            status === 'Activo' ? 'default' 
+            : status === 'Inactivo' ? 'secondary' 
+            : 'outline';
+        const className = status === 'Activo' ? 'bg-green-100 text-green-800' : '';
+        return <Badge variant={variant} className={className}>{status}</Badge>
+    },
   },
   {
     accessorKey: "payment.billingStatus",
-    header: "Estado de Facturación",
+    header: "Facturación",
     cell: ({ row }) => {
         const status = row.original.payment.billingStatus;
         const localizedStatus = status === 'Completed' ? 'Completado' : 'Pendiente';
-        return <Badge variant={status === 'Completed' ? 'default' : 'destructive'} className={status === 'Completed' ? 'bg-green-500' : ''}>{localizedStatus}</Badge>
+        return <Badge variant={status === 'Completed' ? 'secondary' : 'destructive'}>{localizedStatus}</Badge>
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))
-    },
-  },
-  {
-    accessorKey: "payment.pending",
-    header: () => <div className="text-right">Pago Pendiente</div>,
-    cell: ({ row }) => {
-      const amount = row.original.payment.pending;
-      const formatted = new Intl.NumberFormat("es-GT", {
-        style: "currency",
-        currency: "GTQ",
-      }).format(amount);
-      return <div className="text-right font-medium">{formatted}</div>;
     },
   },
   {
