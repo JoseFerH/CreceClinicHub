@@ -1,15 +1,35 @@
+"use client";
+
+import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockAppointments } from "@/lib/mock-data";
+import { mockAppointments as initialAppointments } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, MoreHorizontal } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
 import { es } from 'date-fns/locale';
-
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import type { Appointment } from "@/lib/types";
 
 export default function AppointmentsPage() {
+    const [appointments, setAppointments] = useState<Appointment[]>(initialAppointments);
     const timeZone = 'America/Guatemala';
+
+    const handleStatusChange = (appointmentId: string, newStatus: "Confirmada" | "Sin Confirmar") => {
+        setAppointments(currentAppointments =>
+            currentAppointments.map(appt =>
+                appt.id === appointmentId ? { ...appt, status: newStatus } : appt
+            )
+        );
+    };
 
     return (
         <div className="space-y-8">
@@ -25,17 +45,43 @@ export default function AppointmentsPage() {
                 </CardHeader>
                 <CardContent>
                     <ul className="space-y-4">
-                        {mockAppointments.map(appt => (
+                        {appointments.map(appt => (
                             <li key={appt.id} className="flex items-center justify-between rounded-md border p-4">
-                                <div>
+                                <div className="flex-1">
                                     <p className="font-semibold">{appt.patientName}</p>
                                     <p className="text-sm text-muted-foreground capitalize">
                                         {formatInTimeZone(new Date(appt.dateTime), timeZone, "MMMM d, yyyy 'a las' h:mm a", { locale: es })}
                                     </p>
                                 </div>
-                                <Badge variant={appt.status === 'Confirmada' ? 'default' : 'secondary'} className={appt.status === 'Confirmada' ? 'bg-green-100 text-green-800' : ''}>
-                                    {appt.status}
-                                </Badge>
+                                <div className="flex items-center gap-4">
+                                    <Badge variant={appt.status === 'Confirmada' ? 'default' : 'secondary'} className={appt.status === 'Confirmada' ? 'bg-green-100 text-green-800' : ''}>
+                                        {appt.status}
+                                    </Badge>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                                <span className="sr-only">Abrir menú</span>
+                                                <MoreHorizontal className="h-4 w-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem
+                                                onClick={() => handleStatusChange(appt.id, 'Confirmada')}
+                                                disabled={appt.status === 'Confirmada'}
+                                            >
+                                                Marcar como Confirmada
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                onClick={() => handleStatusChange(appt.id, 'Sin Confirmar')}
+                                                disabled={appt.status === 'Sin Confirmar'}
+                                            >
+                                                Marcar como Sin Confirmar
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
                             </li>
                         ))}
                     </ul>
