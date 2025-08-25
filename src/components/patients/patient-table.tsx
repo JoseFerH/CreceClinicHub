@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   CaretSortIcon,
   ChevronDownIcon,
@@ -81,12 +82,15 @@ const columns: ColumnDef<Patient>[] = [
     },
   },
   {
-    accessorKey: "payment.billingStatus",
+    accessorKey: "billingStatus",
     header: "Facturación",
     cell: ({ row }) => {
-        const status = row.original.payment.billingStatus;
-        const localizedStatus = status === 'Completed' ? 'Completado' : 'Pendiente';
-        return <Badge variant={status === 'Completed' ? 'secondary' : 'destructive'}>{localizedStatus}</Badge>
+        const sessions = row.original.sessions;
+        const totalPaid = sessions.reduce((acc, s) => acc + s.paid, 0);
+        const totalPrice = sessions.reduce((acc, s) => acc + s.price, 0);
+        const status = totalPrice > 0 && totalPaid >= totalPrice ? 'Completado' : 'Pendiente';
+        
+        return <Badge variant={status === 'Completado' ? 'secondary' : 'destructive'}>{status}</Badge>
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))
@@ -107,8 +111,10 @@ const columns: ColumnDef<Patient>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+                <Link href={`/patients/${patient.id}`}>Ver Detalles</Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>Editar Paciente</DropdownMenuItem>
-            <DropdownMenuItem>Ver Detalles</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
               Eliminar Paciente

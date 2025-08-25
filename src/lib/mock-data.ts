@@ -1,9 +1,27 @@
-import type { Patient, Appointment, Expense, User } from './types';
+import type { Patient, Appointment, Expense, User, Session } from './types';
 
 export const mockUsers: User[] = [
   { id: 'user-1', name: 'Usuario Admin', email: 'admin@crece.com', role: 'admin' },
   { id: 'user-2', name: 'Dra. Sofia', email: 'doctora@crece.com', role: 'doctor' },
 ];
+
+const sessionsPatient1: Session[] = [
+  { id: 's1-1', date: '2023-10-01', modality: 'Presencial', type: 'Precio completo', price: 600, paid: 600, paymentStatus: 'Pagado', attended: 'Sí', notes: 'Primera sesión, buena conexión.' },
+  { id: 's1-2', date: '2023-10-08', modality: 'Presencial', type: 'Precio completo', price: 600, paid: 600, paymentStatus: 'Pagado', attended: 'Sí', notes: 'Se exploraron temas de ansiedad.' },
+  { id: 's1-3', date: '2023-10-15', modality: 'Virtual', type: 'Precio completo', price: 600, paid: 600, paymentStatus: 'Pagado', attended: 'Sí', notes: 'Paciente reporta mejoría en el sueño.' },
+];
+
+const sessionsPatient2: Session[] = [
+  { id: 's2-1', date: '2023-11-05', modality: 'Virtual', type: 'Precio completo', price: 600, paid: 600, paymentStatus: 'Pagado', attended: 'Sí', notes: 'Discusión sobre estrés laboral.' },
+  { id: 's2-2', date: '2023-11-12', modality: 'Virtual', type: 'Precio completo', price: 600, paid: 0, paymentStatus: 'No Pagado', attended: 'Sí', notes: 'Se asignaron tareas para la semana.' },
+];
+
+const sessionsPatient4: Session[] = [
+    { id: 's4-1', date: '2023-11-20', modality: 'Presencial', type: 'Gratuita', price: 0, paid: 0, paymentStatus: 'Pagado', attended: 'Sí', notes: 'Primera consulta gratuita.' },
+    { id: 's4-2', date: '2023-11-27', modality: 'Presencial', type: 'Precio completo', price: 550, paid: 0, paymentStatus: 'No Pagado', attended: 'Sí', notes: '' },
+    { id: 's4-3', date: '2023-12-04', modality: 'Presencial', type: 'Precio completo', price: 550, paid: 0, paymentStatus: 'No Pagado', attended: 'Sí', notes: 'Paciente faltó a la cita.' },
+];
+
 
 export const mockPatients: Patient[] = [
   {
@@ -16,8 +34,7 @@ export const mockPatients: Patient[] = [
     age: 28,
     referredBy: 'Redes Sociales',
     status: 'Activo',
-    sessions: { count: 5, dates: ['2023-10-01', '2023-10-08', '2023-10-15', '2023-10-22', '2023-10-29'] },
-    payment: { pricePerSession: 600, advanceRequired: true, pending: 0, billingStatus: 'Completed' },
+    sessions: sessionsPatient1,
   },
   {
     id: 'patient-2',
@@ -29,8 +46,7 @@ export const mockPatients: Patient[] = [
     age: 35,
     referredBy: 'Referido por paciente',
     status: 'Activo',
-    sessions: { count: 3, dates: ['2023-11-05', '2023-11-12', '2023-11-19'] },
-    payment: { pricePerSession: 600, advanceRequired: false, pending: 600, billingStatus: 'Pending' },
+    sessions: sessionsPatient2,
   },
   {
     id: 'patient-3',
@@ -42,8 +58,7 @@ export const mockPatients: Patient[] = [
     age: 42,
     referredBy: 'Campaña "Salud Mental 2023"',
     status: 'Inactivo',
-    sessions: { count: 10, dates: [] },
-    payment: { pricePerSession: 700, advanceRequired: true, pending: 0, billingStatus: 'Completed' },
+    sessions: [],
   },
   {
     id: 'patient-4',
@@ -55,8 +70,7 @@ export const mockPatients: Patient[] = [
     age: 22,
     referredBy: 'Evento Comunitario',
     status: 'Seguimiento',
-    sessions: { count: 1, dates: ['2023-11-20'] },
-    payment: { pricePerSession: 550, advanceRequired: false, pending: 1100, billingStatus: 'Pending' },
+    sessions: sessionsPatient4,
   },
 ];
 

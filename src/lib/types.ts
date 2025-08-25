@@ -5,6 +5,18 @@ export type User = {
   role: 'admin' | 'doctor';
 };
 
+export type Session = {
+  id: string;
+  date: string;
+  modality: 'Virtual' | 'Presencial';
+  type: 'Gratuita' | 'Precio completo' | 'Con descuento';
+  price: number;
+  paid: number;
+  paymentStatus: 'Pagado' | 'No Pagado' | 'Parcial';
+  attended: 'Sí' | 'No';
+  notes: string;
+};
+
 export type Patient = {
   id: string;
   name: string;
@@ -15,16 +27,7 @@ export type Patient = {
   age: number;
   referredBy: string;
   status: 'Activo' | 'Inactivo' | 'Seguimiento';
-  sessions: {
-    count: number;
-    dates: string[];
-  };
-  payment: {
-    pricePerSession: number;
-    advanceRequired: boolean;
-    pending: number;
-    billingStatus: 'Pending' | 'Completed';
-  };
+  sessions: Session[];
 };
 
 export type Appointment = {
