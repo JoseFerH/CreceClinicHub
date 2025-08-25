@@ -34,6 +34,19 @@ export default function AppointmentsPage() {
         );
     };
 
+    const addAppointment = (newAppointmentData: Omit<Appointment, 'id' | 'status' | 'patientName'> & { patientId: string }) => {
+        const patient = mockPatients.find(p => p.id === newAppointmentData.patientId);
+        if (!patient) return;
+
+        const newAppointment: Appointment = {
+            id: `appt-${Date.now()}`,
+            ...newAppointmentData,
+            status: 'Sin Confirmar',
+            patientName: patient.name,
+        };
+        setAppointments(prevAppointments => [newAppointment, ...prevAppointments]);
+    };
+
     return (
         <div className="space-y-8">
             <PageHeader
@@ -45,7 +58,11 @@ export default function AppointmentsPage() {
                             <Button><PlusCircle className="mr-2 h-4 w-4"/>Agendar Cita</Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-lg">
-                            <AppointmentForm setOpen={setIsFormOpen} patients={mockPatients} />
+                            <AppointmentForm 
+                                setOpen={setIsFormOpen} 
+                                patients={mockPatients}
+                                onAddAppointment={addAppointment}
+                            />
                         </DialogContent>
                     </Dialog>
                 }
@@ -57,7 +74,7 @@ export default function AppointmentsPage() {
                 </CardHeader>
                 <CardContent>
                     <ul className="space-y-4">
-                        {appointments.map(appt => (
+                        {appointments.sort((a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime()).map(appt => (
                             <li key={appt.id} className="flex items-center justify-between rounded-md border p-4">
                                 <div className="flex-1">
                                     <p className="font-semibold">{appt.patientName}</p>

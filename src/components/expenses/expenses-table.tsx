@@ -135,7 +135,12 @@ const columns: ColumnDef<Expense>[] = [
   },
 ];
 
-export function ExpensesTable({ data }: { data: Expense[] }) {
+interface ExpensesTableProps {
+    data: Expense[];
+    onAddExpense: (expense: Omit<Expense, 'id'>) => void;
+}
+
+export function ExpensesTable({ data, onAddExpense }: ExpensesTableProps) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -181,7 +186,7 @@ export function ExpensesTable({ data }: { data: Expense[] }) {
                     </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-lg">
-                    <ExpenseForm setOpen={setIsFormOpen} />
+                    <ExpenseForm setOpen={setIsFormOpen} onAddExpense={onAddExpense} />
                 </DialogContent>
             </Dialog>
           <DropdownMenu>

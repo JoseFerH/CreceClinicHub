@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast";
 import { Textarea } from "@/components/ui/textarea";
+import type { Expense } from "@/lib/types";
 
 const expenseFormSchema = z.object({
   concept: z.string().min(3, "El concepto debe tener al menos 3 caracteres."),
@@ -40,7 +41,12 @@ const expenseFormSchema = z.object({
 
 type ExpenseFormValues = z.infer<typeof expenseFormSchema>;
 
-export function ExpenseForm({ setOpen }: { setOpen: (open: boolean) => void }) {
+interface ExpenseFormProps {
+    setOpen: (open: boolean) => void;
+    onAddExpense: (expense: Omit<Expense, 'id'>) => void;
+}
+
+export function ExpenseForm({ setOpen, onAddExpense }: ExpenseFormProps) {
     const { toast } = useToast();
 
     const form = useForm<ExpenseFormValues>({
@@ -56,7 +62,7 @@ export function ExpenseForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   });
 
   function onSubmit(data: ExpenseFormValues) {
-    console.log(data);
+    onAddExpense(data);
     toast({
       title: "Gasto Añadido",
       description: `El gasto "${data.concept}" ha sido añadido exitosamente.`,

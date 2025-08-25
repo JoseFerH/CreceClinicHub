@@ -126,7 +126,12 @@ const columns: ColumnDef<Patient>[] = [
   },
 ];
 
-export function PatientTable({ data }: { data: Patient[] }) {
+interface PatientTableProps {
+    data: Patient[];
+    onAddPatient: (patient: Omit<Patient, 'id' | 'sessions'>) => void;
+}
+
+export function PatientTable({ data, onAddPatient }: PatientTableProps) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -175,7 +180,7 @@ export function PatientTable({ data }: { data: Patient[] }) {
                     </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-2xl">
-                    <PatientForm setOpen={setIsFormOpen} />
+                    <PatientForm setOpen={setIsFormOpen} onAddPatient={onAddPatient} />
                 </DialogContent>
             </Dialog>
           <DropdownMenu>

@@ -22,6 +22,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { Patient } from "@/lib/types";
 
 const patientFormSchema = z.object({
   name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
@@ -36,7 +37,12 @@ const patientFormSchema = z.object({
 
 type PatientFormValues = z.infer<typeof patientFormSchema>;
 
-export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
+interface PatientFormProps {
+    setOpen: (open: boolean) => void;
+    onAddPatient: (patient: Omit<Patient, 'id' | 'sessions'>) => void;
+}
+
+export function PatientForm({ setOpen, onAddPatient }: PatientFormProps) {
     const { toast } = useToast();
 
     const form = useForm<PatientFormValues>({
@@ -54,7 +60,7 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   });
 
   function onSubmit(data: PatientFormValues) {
-    console.log(data);
+    onAddPatient(data);
     toast({
       title: "Paciente Añadido",
       description: `${data.name} ha sido añadido/a al sistema exitosamente.`,

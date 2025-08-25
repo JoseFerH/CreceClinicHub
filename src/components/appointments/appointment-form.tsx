@@ -27,7 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import type { Patient } from "@/lib/types";
+import type { Patient, Appointment } from "@/lib/types";
 
 const appointmentFormSchema = z.object({
   patientId: z.string({ required_error: "Por favor selecciona un paciente." }),
@@ -41,9 +41,10 @@ type AppointmentFormValues = z.infer<typeof appointmentFormSchema>;
 interface AppointmentFormProps {
   setOpen: (open: boolean) => void;
   patients: Patient[];
+  onAddAppointment: (appointment: Omit<Appointment, 'id' | 'status' | 'patientName'>) => void;
 }
 
-export function AppointmentForm({ setOpen, patients }: AppointmentFormProps) {
+export function AppointmentForm({ setOpen, patients, onAddAppointment }: AppointmentFormProps) {
   const { toast } = useToast();
 
   const form = useForm<AppointmentFormValues>({
@@ -54,12 +55,8 @@ export function AppointmentForm({ setOpen, patients }: AppointmentFormProps) {
   });
 
   function onSubmit(data: AppointmentFormValues) {
+    onAddAppointment(data);
     const patient = patients.find(p => p.id === data.patientId);
-    console.log({
-        ...data,
-        status: 'Sin Confirmar',
-        patientName: patient?.name,
-    });
     toast({
       title: "Cita Agendada",
       description: `La cita para ${patient?.name} ha sido agendada exitosamente.`,
