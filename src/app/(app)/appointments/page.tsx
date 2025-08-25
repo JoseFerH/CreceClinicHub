@@ -4,7 +4,7 @@ import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockAppointments as initialAppointments } from "@/lib/mock-data";
+import { mockAppointments as initialAppointments, mockPatients } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { PlusCircle, MoreHorizontal } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
@@ -17,10 +17,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import type { Appointment } from "@/lib/types";
+import { AppointmentForm } from "@/components/appointments/appointment-form";
 
 export default function AppointmentsPage() {
     const [appointments, setAppointments] = useState<Appointment[]>(initialAppointments);
+    const [isFormOpen, setIsFormOpen] = useState(false);
     const timeZone = 'America/Guatemala';
 
     const handleStatusChange = (appointmentId: string, newStatus: "Confirmada" | "Sin Confirmar") => {
@@ -36,7 +39,16 @@ export default function AppointmentsPage() {
             <PageHeader
                 title="Citas"
                 description="Gestiona las citas de los pacientes aquí."
-                action={<Button><PlusCircle className="mr-2 h-4 w-4"/>Agendar Cita</Button>}
+                action={
+                    <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+                        <DialogTrigger asChild>
+                            <Button><PlusCircle className="mr-2 h-4 w-4"/>Agendar Cita</Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-lg">
+                            <AppointmentForm setOpen={setIsFormOpen} patients={mockPatients} />
+                        </DialogContent>
+                    </Dialog>
+                }
             />
             <Card>
                 <CardHeader>
