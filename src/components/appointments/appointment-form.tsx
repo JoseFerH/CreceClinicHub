@@ -48,6 +48,9 @@ export function AppointmentForm({ setOpen, patients }: AppointmentFormProps) {
 
   const form = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentFormSchema),
+    defaultValues: {
+      dateTime: "",
+    },
   });
 
   function onSubmit(data: AppointmentFormValues) {
