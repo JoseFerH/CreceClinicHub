@@ -44,7 +44,7 @@ import type { Expense } from "@/lib/types";
 import { PlusCircle } from "lucide-react";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { ExpenseForm } from "./expense-form";
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { es } from "date-fns/locale";
 
 const categoryMap: Record<Expense['category'], string> = {
@@ -71,10 +71,11 @@ const columns: ColumnDef<Expense>[] = [
       );
     },
     cell: ({ row }) => {
-        const date = new Date(row.getValue("date"));
-        // Adding a day to compensate for timezone issues with ISO strings
-        date.setDate(date.getDate() + 1);
-        return <div>{format(date, "d 'de' MMMM, yyyy", { locale: es })}</div>;
+        const date = row.getValue("date") as string;
+        const timeZone = 'America/Guatemala';
+        // The date string 'YYYY-MM-DD' is treated as UTC midnight. 
+        // We need to parse it in the correct timezone to avoid off-by-one day errors.
+        return <div>{formatInTimeZone(new Date(date), timeZone, "d 'de' MMMM, yyyy", { locale: es })}</div>;
     },
   },
   {
